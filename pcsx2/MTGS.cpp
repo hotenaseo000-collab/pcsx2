@@ -4,6 +4,7 @@
 #include "GS.h"
 #include "Gif_Unit.h"
 #include "MTGS.h"
+#include "SaveStateTimingProbe.h" // [TimingProbe] TEMPORARY — Phase 0 spike
 #include "MTVU.h"
 #include "Host.h"
 #include "IconsFontAwesome.h"
@@ -912,6 +913,7 @@ void MTGS::WaitForClose()
 
 void MTGS::Freeze(FreezeAction mode, MTGS::FreezeData& data)
 {
+	SaveStateTimingProbe::FreezeScope probe_scope; // [TimingProbe] TEMPORARY — Phase 0 spike
 	pxAssertRel(IsOpen(), "GS thread is open");
 
 	// synchronize regs before loading

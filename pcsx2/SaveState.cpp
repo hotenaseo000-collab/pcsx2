@@ -20,6 +20,7 @@
 #include "R3000A.h"
 #include "SIO/Multitap/MultitapProtocol.h"
 #include "SIO/Pad/Pad.h"
+#include "SaveStateTimingProbe.h" // [TimingProbe] TEMPORARY — Phase 0 spike
 #include "SIO/Sio.h"
 #include "SIO/Sio0.h"
 #include "SIO/Sio2.h"
@@ -712,6 +713,7 @@ static const std::unique_ptr<BaseSavestateEntry> SavestateEntries[] = {
 
 std::unique_ptr<ArchiveEntryList> SaveState_DownloadState(Error* error)
 {
+	SaveStateTimingProbe::DownloadStateScope probe_scope; // [TimingProbe] TEMPORARY — Phase 0 spike
 	std::unique_ptr<ArchiveEntryList> destlist = std::make_unique<ArchiveEntryList>();
 	destlist->GetBuffer().resize(1024 * 1024 * 64);
 
